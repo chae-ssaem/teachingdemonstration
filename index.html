@@ -41,6 +41,11 @@ section.scr{display:none;padding:28px 0 80px}section.scr.on{display:block}
 .chip[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
 .lbl{font-size:14px;color:var(--mut);width:4.5em;flex:none}
 .link{background:none;min-height:32px;padding:0;font-size:13px;font-weight:500;color:var(--mut);text-decoration:underline;text-underline-offset:3px;justify-self:center}
+#login .err:empty{display:none}
+.conn{display:flex;align-items:center;gap:9px;border-top:1px solid var(--line);margin-top:6px;padding-top:16px;font-size:15px;color:var(--mut)}
+.conn .dot{width:10px;height:10px;border-radius:50%;background:#b9ada4;flex:none}.conn .dot.ok{background:var(--mi)}.conn .dot.bad{background:var(--co)}.conn .dot.wait{background:#c9a227}
+.clink{margin-left:auto;background:none;min-height:36px;padding:0 4px;font-size:15px;font-weight:500;color:var(--mut)}.clink:hover{color:var(--ink)}
+.srvBox{display:grid;gap:10px;background:var(--bg);border-radius:8px;padding:14px}.srvBox input{background:var(--card)}
 .err{color:var(--co);font-size:14px;min-height:1.4em;margin:8px 0 0}
 /* login */
 #login .card{max-width:440px;margin:6vh auto 0;display:grid;gap:12px}
@@ -176,10 +181,14 @@ details.its{margin:6px 0}details.its summary{cursor:pointer;font-size:14px;font-
     <input id="pw" type="password" placeholder="비밀번호" autocomplete="current-password">
     <button class="pri" id="loginBtn">입장</button>
     <p class="err" id="loginErr"></p>
-    <p class="note" id="demoNote" hidden style="text-align:center;margin:0">지금은 체험 모드예요. 기록이 이 기기에만 저장돼요.</p>
-    <button class="link" id="srvLink" hidden>서버 주소 설정</button>
-    <div id="urlBox" hidden><input id="url" placeholder="앱스 스크립트 웹 앱 주소 (…/exec)" autocomplete="off"></div>
     <p class="note" id="loadNote">문제지 불러오는 중…</p>
+    <div class="conn"><span class="dot" id="cDot"></span><span id="cTxt">연결 확인 중…</span><button class="clink" id="srvLink">설정</button></div>
+    <div class="srvBox" id="urlBox" hidden>
+      <label class="note" for="url">앱스 스크립트 웹 앱 주소</label>
+      <input id="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
+      <div class="row"><button class="pri" id="urlOk">연결 확인</button><button class="ghost" id="urlClear">연결 해제</button></div>
+      <p class="note" id="urlMsg"></p>
+    </div>
   </div>
 </section>
 
@@ -357,7 +366,6 @@ function pagesHTML(n, kind){const s = byN(n), c = kind === 'q' ? s.q : s.a; let 
 /* ---------- 로그인 ---------- */
 async function doLogin(){
   const name = $('#nm').value.trim(), pw = $('#pw').value, err = $('#loginErr');
-  if (!SCRIPT_URL) { S.url = $('#url').value.trim() || S.url; ls.set('url', S.url); }
   err.textContent = '';
   if (!name || !pw) { err.textContent = '이름과 비밀번호를 입력해 주세요.'; return; }
     S.name = name; S.pw = pw; $('#loginBtn').disabled = true;
@@ -572,7 +580,23 @@ async function sendFb(){
 $('#loginBtn').onclick = doLogin;
 $('#pw').onkeydown = e => { if (e.key === 'Enter') doLogin(); };
 $('#nm').oninput = () => { delete $('#loginBtn').dataset.reg; $('#loginBtn').textContent = '입장'; };
-$('#srvLink').onclick = () => { $('#srvLink').hidden = true; $('#urlBox').hidden = false; $('#url').focus(); };
+async function checkConn(){
+  const d = $('#cDot'), t = $('#cTxt');
+  if (!S.url) { d.className = 'dot'; t.textContent = '체험 모드 · 기록이 이 기기에만 저장돼요'; return; }
+  d.className = 'dot wait'; t.textContent = '구글 시트 연결 확인 중…';
+  try { await api('ping'); d.className = 'dot ok'; t.textContent = '구글 시트 연결'; }
+  catch (e) { d.className = 'dot bad'; t.textContent = '구글 시트에 연결할 수 없어요'; }
+}
+$('#srvLink').onclick = () => { const b = $('#urlBox'); b.hidden = !b.hidden; if (!b.hidden) { $('#url').value = S.url; $('#urlMsg').textContent = ''; $('#url').focus(); } };
+$('#urlOk').onclick = async () => {
+  const u = $('#url').value.trim(), m = $('#urlMsg');
+  if (!/^https?:\/\//.test(u)) { m.textContent = '…/exec로 끝나는 웹 앱 주소를 붙여 넣어 주세요.'; return; }
+  const prev = S.url; S.url = u; m.textContent = '연결 확인 중…'; $('#urlOk').disabled = true;
+  try { await api('ping'); ls.set('url', u); m.textContent = '연결됐어요! 이제 기록이 구글 시트에 저장돼요.'; checkConn(); setTimeout(() => { $('#urlBox').hidden = true; }, 1200); }
+  catch (e) { S.url = prev; m.textContent = '연결 실패: 주소와 배포 설정(액세스: 모든 사용자)을 확인해 주세요.'; }
+  finally { $('#urlOk').disabled = false; }
+};
+$('#urlClear').onclick = () => { S.url = ''; ls.set('url', ''); $('#url').value = ''; $('#urlMsg').textContent = '연결을 해제했어요. 체험 모드로 바뀌어요.'; checkConn(); };
 $$('#nav button').forEach(b => b.onclick = () => show(b.dataset.go === 'home' && R ? 'run' : b.dataset.go));
 document.addEventListener('click', e => {
   const f = e.target.closest('[data-f]');
@@ -617,7 +641,7 @@ $('#logout').onclick = () => { try { sessionStorage.removeItem('2sj_cred'); } ca
 addEventListener('beforeunload', e => { if (R && R.ph < LAST) { save(); e.preventDefault(); e.returnValue = ''; } });
 
 /* 시작 */
-$('#srvLink').hidden = !!S.url; $('#demoNote').hidden = !!S.url; $('#url').value = S.url; $('#srvBox').hidden = !!SCRIPT_URL; if (!$('#nm').value) $('#nm').value = ls.get('name', '');
+$('#srvLink').hidden = !!SCRIPT_URL; $('#url').value = S.url; checkConn(); $('#srvBox').hidden = !!SCRIPT_URL; if (!$('#nm').value) $('#nm').value = ls.get('name', '');
 $('#loadNote').hidden = true;
 try { const c = JSON.parse(sessionStorage.getItem('2sj_cred') || 'null'); if (c) { if (c.name) { S.name = c.name; S.pw = c.pw; api('login').then(j => j.ok ? enter(j.done) : 0).catch(() => {}); } } } catch(e){}
 }
