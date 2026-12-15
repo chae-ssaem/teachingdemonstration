@@ -157,6 +157,7 @@ table.hd{width:100%;border-collapse:collapse;font-size:15px}table.hd th,table.hd
 .matn{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--mut);margin-right:4px;white-space:nowrap}.matn .mb{min-height:30px;min-width:30px;padding:0;border-radius:6px;background:var(--card);border:1.5px solid var(--line);font-size:16px;line-height:1}
 .lv.lx{background:var(--bg);color:var(--mut)}
 .miss .m1{color:#a8851a}.miss .mn{color:var(--mut)}
+.del{color:var(--co)}button.del.sm{min-height:30px;padding:0 10px;font-size:13px;background:transparent;border:1.5px solid var(--co2);border-radius:6px;margin-left:4px}
 .gi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:2px}.gi label{display:grid;gap:4px}
 .gl{display:inline-block;font-size:12px;font-weight:800;border-radius:4px;padding:1px 7px;margin-right:6px;justify-self:start}.gl.g{background:var(--mi2);color:var(--mi)}.gl.i{background:var(--co2);color:var(--co)}
 @media(max-width:600px){.cr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 2px;border-bottom:1px dashed var(--line)}.cr .cq{font-size:15px;line-height:1.45}
@@ -164,6 +165,7 @@ table.hd{width:100%;border-collapse:collapse;font-size:15px}table.hd th,table.hd
 .matn{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--mut);margin-right:4px;white-space:nowrap}.matn .mb{min-height:30px;min-width:30px;padding:0;border-radius:6px;background:var(--card);border:1.5px solid var(--line);font-size:16px;line-height:1}
 .lv.lx{background:var(--bg);color:var(--mut)}
 .miss .m1{color:#a8851a}.miss .mn{color:var(--mut)}
+.del{color:var(--co)}button.del.sm{min-height:30px;padding:0 10px;font-size:13px;background:transparent;border:1.5px solid var(--co2);border-radius:6px;margin-left:4px}
 .gi{grid-template-columns:minmax(0,1fr)}}
 .ir2{padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}.ir2 .miss{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px;color:var(--co)}.ir2 .mm{margin:6px 0 0;background:var(--bg);border-radius:4px;padding:6px 9px}
 .extra{margin:26px 0 0;font-size:15px;font-weight:800}
@@ -265,7 +267,7 @@ details.its{margin:6px 0}details.its summary{cursor:pointer;font-size:14px;font-
 </section>
 
 <section class="scr" id="fbd">
-  <button class="ghost" id="backBtn">← 목록</button>
+  <div class="row" style="justify-content:space-between"><button class="ghost" id="backBtn">← 목록</button><button class="ghost del" id="delRec" hidden>이 기록 삭제</button></div>
   <div class="meta"><h1 id="dTitle"></h1><p class="sub" id="dStd"></p><p class="note" id="dInfo"></p></div>
   <div class="two fbl" id="dTwo">
     <div id="dLeft">
@@ -327,7 +329,7 @@ const IMG={"s01a0": "UklGRiz7AABXRUJQVlA4ICD7AABw+wOdASqnA0gFPtFiqlEoJTGjpJMqijA
 <script>
 {
 /* ===== 스터디장이 바꿀 곳 ===== */
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwuOYmK_nVn3l0__aJP0MCyKPlEmP0KAE21dhlxKSLTsDuCnv9_Whs8ieJpHbKHy0m-xA/exec';   // 앱스 스크립트 웹 앱 주소(…/exec)를 따옴표 안에 붙여 넣으면 스터디원은 주소 입력 없이 바로 입장합니다.
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbylHvWIkBIdxulo6BmO8Ys9xTmyK5smjmMrQdbPfyj4FHNrlFxx6M3qvwWFKz_e3YDC9Q/exec';   // 앱스 스크립트 웹 앱 주소(…/exec)를 따옴표 안에 붙여 넣으면 스터디원은 주소 입력 없이 바로 입장합니다.
 /* 2차 수업실연 평가 — 영역마다 4개 기준 중 지킨 개수로 단계 결정 (4 매우 우수 ~ 0 매우 미흡) */
 const FORM = [
   ['수업 운영', ['동기유발', '개념학습', '활동 실행', '활동 정리(발표 및 활동 내용에 대한 적절한 피드백)']],
@@ -363,8 +365,8 @@ function localApi(a, r){
   const now = () => { const d = new Date(), z = v => String(v).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`; };
   const n = r.name, ses = db.s.find(x => x.id === r.id);
   if (a === 'ping') return {ok: true};
-  if (a === 'login') { if (!(n in db.m)) return {ok: false, code: 'NEW'}; if (db.m[n] !== h(n, r.pw)) throw new Error('비밀번호가 맞지 않습니다.'); return {ok: true, done: db.s.filter(x => x.name === n && x.status !== '중단').map(x => x.set)}; }
-  if (a === 'register') { if (String(r.pw).length < 4) throw new Error('비밀번호는 4자 이상으로 정해 주세요.'); db.m[n] = h(n, r.pw); put(); return {ok: true, done: []}; }
+  if (a === 'login') { if (!(n in db.m)) return {ok: false, code: 'NEW'}; if (db.m[n] !== h(n, r.pw)) throw new Error('비밀번호가 맞지 않습니다.'); return {ok: true, admin: true, done: db.s.filter(x => x.name === n && x.status !== '중단').map(x => x.set)}; }
+  if (a === 'register') { if (String(r.pw).length < 4) throw new Error('비밀번호는 4자 이상으로 정해 주세요.'); db.m[n] = h(n, r.pw); put(); return {ok: true, admin: true, done: []}; }
   if (db.m[n] !== h(n, r.pw)) throw new Error('로그인 정보가 맞지 않습니다. 다시 로그인해 주세요.');
   if (a === 'start') { const id = 'R' + Date.now(); db.s.push({id, name: n, set: r.set, std: r.std, start: now(), status: '진행 중', photos: [], times: ['', '', ''], end: ''}); put(); return {ok: true, id}; }
   if (a === 'upload') { const k = 'P' + Date.now() + Math.random().toString(36).slice(2, 6); db.p[k] = r.data; ses.photos.push(k); put(); return {ok: true, photos: ses.photos}; }
@@ -374,8 +376,10 @@ function localApi(a, r){
   if (a === 'members') return {ok: true, names: Object.keys(db.m)};
   if (a === 'list') return {ok: true, items: db.s.filter(x => x.status !== '중단').map(x => { const fs = db.f.filter(f => f.id === x.id && f.score != null && f.by !== x.name); return {...x, fb: db.f.filter(f => f.id === x.id).length, avg: fs.length ? fs.reduce((a, f) => a + f.score, 0) / fs.length : null}; }).reverse()};
   if (a === 'photo') return {ok: true, mime: 'image/jpeg', data: db.p[r.fileId]};
-  if (a === 'feedback') { db.f.push({id: r.id, by: n, at: now(), score: r.score, checks: r.checks, memos: r.memos, good: r.good, improve: r.improve}); put(); return {ok: true}; }
-  if (a === 'feedbacks') return {ok: true, items: db.f.filter(f => f.id === r.id)};
+  if (a === 'feedback') { db.f.push({fid: 'F' + Date.now() + Math.random().toString(36).slice(2, 6), id: r.id, by: n, at: now(), score: r.score, checks: r.checks, memos: r.memos, good: r.good, improve: r.improve}); put(); return {ok: true}; }
+  if (a === 'feedbacks') { let ch = false; db.f.forEach(f => { if (!f.fid) { f.fid = 'F' + Date.now() + Math.random().toString(36).slice(2, 6); ch = true; } }); if (ch) put(); return {ok: true, items: db.f.filter(f => f.id === r.id)}; }
+  if (a === 'delRecord') { if (!ses) throw new Error('기록을 찾을 수 없어요.'); (ses.photos || []).forEach(k => delete db.p[k]); db.s = db.s.filter(x => x !== ses); db.f = db.f.filter(f => f.id !== r.id); put(); return {ok: true}; }
+  if (a === 'delFeedback') { db.f = db.f.filter(f => f.fid !== r.fid); put(); return {ok: true}; }
   throw new Error('알 수 없는 요청');
 }
 async function api(action, body = {}){
@@ -408,13 +412,13 @@ async function doLogin(){
       if (!$('#loginBtn').dataset.reg) { err.textContent = `'${name}'은(는) 처음 보는 이름이에요. 이 비밀번호로 등록하려면 한 번 더 누르세요.`; $('#loginBtn').dataset.reg = name; $('#loginBtn').textContent = '등록하고 입장'; return; }
       j = await api('register');
     }
-    enter(j.done || []);
+    S.admin = !!j.admin; enter(j.done || []);
   } catch (e) { err.textContent = e.message; } finally { $('#loginBtn').disabled = false; }
 }
 function enter(done){
   S.done = new Set(done); ls.set('name', S.name);
   try { sessionStorage.setItem('2sj_cred', JSON.stringify({name: S.name, pw: S.pw, off: S.off})); } catch(e){}
-  $('#nav').hidden = false; $('#who').textContent = S.name + ' 님' + (S.url ? '' : ' · 체험');
+  $('#nav').hidden = false; $('#who').textContent = S.name + ' 님' + (S.url ? '' : ' · 체험') + (S.admin && S.url ? ' · 관리자' : '');
   $('[data-go=fb]').hidden = S.off;
   show('home');
 }
@@ -534,6 +538,7 @@ function renderList(){
 async function openDetail(id){
   const x = S.items.find(i => i.id === id); if (!x) return; S.cur = x; const q = !x.set, s = byN(x.set) || {code: '', std: ''};
   $('#dTitle').textContent = q ? `${x.name} · ${x.std || '문제 없이 피드백'}` : `${x.name} · 제${x.set}회 [${s.code}]`; $('#dStd').textContent = q ? '문제 없이 하는 피드백이에요.' : s.std;
+  $('#delRec').hidden = !(S.admin || x.name === S.name); delete $('#delRec').dataset.sure; $('#delRec').textContent = '이 기록 삭제';
   $('#dLeft').hidden = q; $('#dTwo').classList.toggle('solo', q);
   const tm = x.times.some(Boolean) ? ` · 지도안 ${x.times[0] || '-'}분 / 구상 ${x.times[1] || '-'}분` : '';
   $('#dInfo').textContent = `${x.start} · ${x.status === '완료' ? '구상 완료' : x.status}${tm}`;
@@ -601,7 +606,7 @@ function fbHTML(f){
   const mo = a => { const m = mm[a]; return !m ? {} : typeof m === 'string' ? {i: m} : m; }, perArea = Object.values(mm).some(m => m && typeof m === 'object');
   const rows = isNew ? FORM.map(([sec], a) => { const arr = Array.isArray(ck[a]) ? ck[a] : [], subs = subsOf(a, arr.length); return {sec, bad: subs.map((t, k) => ({t, v: arr[k]})).filter(o => o.v !== 2), g: mo(a).g, im: mo(a).i}; }).filter(r => r.bad.length || r.g || r.im) : [];
   const nBad = rows.reduce((n, r) => n + r.bad.length, 0), nMemo = rows.filter(r => r.g || r.im).length;
-  return `<div class="fbk${self ? ' self' : ''}"><div class="fbtop"><b>${esc(f.by)}</b>${self ? '<span class="badge mi">셀프 체크</span>' : ''}<span class="note">${esc(f.at)}</span>${sc != null ? `<span class="sc">${sc.toFixed(1)}<small> / 45점</small></span>` : ''}</div>
+  return `<div class="fbk${self ? ' self' : ''}"><div class="fbtop"><b>${esc(f.by)}</b>${self ? '<span class="badge mi">셀프 체크</span>' : ''}<span class="note">${esc(f.at)}</span>${(S.admin || f.by === S.name) && f.fid ? `<button class="del sm" data-fid="${esc(f.fid)}">삭제</button>` : ''}${sc != null ? `<span class="sc">${sc.toFixed(1)}<small> / 45점</small></span>` : ''}</div>
   ${isNew ? `<div class="secs">${FORM.map(([sec], a) => { const st = Array.isArray(ck[a]) ? areaStat(ck[a]) : null; return st ? `<span class="lv l${st.lv}">${sec} · ${LV[st.lv]}</span>` : `<span class="lv lx">${sec} · 해당 없음</span>`; }).join('')}</div>` : ''}
   ${rows.length ? `<details class="its" open><summary>영역별 피드백 (△·× ${nBad}개, 의견 ${nMemo}개 영역)</summary>${rows.map(r => `<div class="ir2"><b>${r.sec}</b>${r.bad.length ? `<div class="miss">${r.bad.map(o => `<span class="m${o.v ?? 'n'}">${o.v == null ? '·' : MKS[o.v]} ${esc(o.t)}</span>`).join('')}</div>` : ''}${r.g ? `<p class="mm"><span class="gl g">잘한 점</span>${br(r.g)}</p>` : ''}${r.im ? `<p class="mm"><span class="gl i">개선할 점</span>${br(r.im)}</p>` : ''}</div>`).join('')}</details>` : ''}
   ${!perArea && f.good ? `<p style="margin:8px 0 4px"><b class="code">잘한 점</b><br>${br(f.good)}</p>` : ''}${!perArea && f.improve ? `<p style="margin:4px 0"><b class="code">개선할 점</b><br>${br(f.improve)}</p>` : ''}</div>`;
@@ -692,6 +697,20 @@ $('#fAll').onclick = () => { S.showMine = false; renderList(); };
 $('#fMine').onclick = () => { S.showMine = true; renderList(); };
 $('#reload').onclick = loadList;
 $('#backBtn').onclick = () => { S.cur = null; show('fb'); };
+$('#delRec').onclick = async () => {
+  const b = $('#delRec'); if (!S.cur) return;
+  if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = '피드백·사진까지 모두 지워져요. 한 번 더 누르면 삭제'; setTimeout(() => { delete b.dataset.sure; b.textContent = '이 기록 삭제'; }, 4000); return; }
+  b.disabled = true;
+  try { await api('delRecord', {id: S.cur.id}); ls.del('draft_' + S.cur.id); toast('기록을 삭제했어요.'); S.cur = null; show('fb'); }
+  catch (e) { toast('삭제 실패: ' + e.message); } finally { b.disabled = false; delete b.dataset.sure; b.textContent = '이 기록 삭제'; }
+};
+$('#fbList').addEventListener('click', async e => {
+  const b = e.target.closest('[data-fid]'); if (!b) return;
+  if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = '한 번 더 누르면 삭제'; setTimeout(() => { delete b.dataset.sure; b.textContent = '삭제'; }, 3000); return; }
+  b.disabled = true;
+  try { await api('delFeedback', {fid: b.dataset.fid}); toast('피드백을 삭제했어요.'); if (S.cur) { S.cur.fb = Math.max(0, S.cur.fb - 1); loadFb(S.cur.id); } }
+  catch (err) { toast('삭제 실패: ' + err.message); b.disabled = false; }
+});
 function dTab(k){ $('#dPages').innerHTML = pagesHTML(S.cur.set, k); $('#dProbBtn').setAttribute('aria-pressed', k === 'q'); $('#dAnsBtn').setAttribute('aria-pressed', k === 'a'); }
 $('#dProbBtn').onclick = () => dTab('q');
 $('#dAnsBtn').onclick = () => dTab('a');
@@ -717,7 +736,7 @@ addEventListener('beforeunload', e => { if (R && R.ph < LAST) { save(); e.preven
 /* 시작 */
 $('#srvLink').hidden = !!SCRIPT_URL; $('#url').value = S.url; checkConn(); $('#srvBox').hidden = !!SCRIPT_URL; if (!$('#nm').value) $('#nm').value = ls.get('name', '');
 $('#loadNote').hidden = true;
-try { const c = JSON.parse(sessionStorage.getItem('2sj_cred') || 'null'); if (c) { if (c.name) { S.name = c.name; S.pw = c.pw; api('login').then(j => j.ok ? enter(j.done) : 0).catch(() => {}); } } } catch(e){}
+try { const c = JSON.parse(sessionStorage.getItem('2sj_cred') || 'null'); if (c) { if (c.name) { S.name = c.name; S.pw = c.pw; api('login').then(j => { if (j.ok) { S.admin = !!j.admin; enter(j.done); } }).catch(() => {}); } } } catch(e){}
 }
 </script>
 </body>
