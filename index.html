@@ -134,14 +134,28 @@ button{border-radius:8px}.chip{border-radius:6px}
 .fbk b:first-child{color:var(--co)}
 .modal{border-radius:10px;border-top:6px solid var(--co)}
 #fbForm{border-top:6px solid var(--co);padding-bottom:0}
+.two.fbl.solo{grid-template-columns:minmax(0,1fr);max-width:820px;margin:0 auto}
 .dtab{display:flex;gap:6px;margin-right:auto}
 .two.fbl{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
-@media(max-width:860px){.two.fbl{grid-template-columns:minmax(0,1fr)}.tools{flex-wrap:wrap}.tools h2{flex:1 0 100%}.dtab{margin-right:0}}
+@media(max-width:860px){.two.fbl{grid-template-columns:minmax(0,1fr)}.tools{flex-wrap:wrap}.tools h2{flex:1 0 100%}.two.fbl.solo{grid-template-columns:minmax(0,1fr);max-width:820px;margin:0 auto}
+.dtab{margin-right:0}}
 @media(min-width:861px){.two.fbl>div:first-child{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;padding-right:4px}}
 .selfNote{margin:-4px 0 12px;text-align:center;font-size:14px;font-weight:600;color:var(--mi)}
 .sheetT{text-align:center;font-size:20px;margin-bottom:12px}
 table.hd{width:100%;border-collapse:collapse;font-size:15px}table.hd th,table.hd td{border:1px solid var(--ink);padding:8px 10px}table.hd th{background:var(--co2);width:5em;font-weight:700}
 .fs{margin-top:18px}.fsh{display:flex;align-items:center;gap:10px;background:var(--co2);border-left:5px solid var(--co);padding:8px 12px;border-radius:4px}.fsh b{font-size:17px;margin-right:auto}.fsh span{font-size:13px;color:var(--mut);white-space:nowrap}
+.subs{display:grid;gap:6px;margin:10px 0 8px}
+.crit{display:flex;align-items:center;gap:10px;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:8px 12px;min-height:48px;font-weight:500;font-size:15px;line-height:1.4}
+.crit .bx{width:22px;height:22px;flex:none;border:2px solid #cdbfb2;border-radius:5px;display:grid;place-items:center;background:var(--bg)}
+.crit[aria-pressed=true]{border-color:var(--mi);background:var(--mi2)}
+.crit[aria-pressed=true] .bx{background:var(--mi);border-color:var(--mi)}.crit[aria-pressed=true] .bx::after{content:"✓";color:#fff;font-size:14px;font-weight:800;line-height:1}
+.lv{font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.lv.l4{background:var(--mi);color:#fff}.lv.l3{background:var(--mi2);color:var(--mi)}.lv.l2{background:light-dark(#f6e9bd,#4a3f1c);color:light-dark(#7a5d00,#f0d27a)}.lv.l1{background:var(--co2);color:var(--co)}.lv.l0{background:var(--co);color:#fff}
+.secs .lv{font-weight:700}.fbk.self .lv.l3{background:var(--card)}
+.gi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:2px}.gi label{display:grid;gap:4px}
+.gl{display:inline-block;font-size:12px;font-weight:800;border-radius:4px;padding:1px 7px;margin-right:6px;justify-self:start}.gl.g{background:var(--mi2);color:var(--mi)}.gl.i{background:var(--co2);color:var(--co)}
+@media(max-width:600px){.gi{grid-template-columns:minmax(0,1fr)}}
+.ir2{padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}.ir2 .miss{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px;color:var(--co)}.ir2 .mm{margin:6px 0 0;background:var(--bg);border-radius:4px;padding:6px 9px}
 .extra{margin:26px 0 0;font-size:15px;font-weight:800}
 .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:10px 2px;border-bottom:1px dashed var(--line)}
 .it .q{margin:0;font-size:15px;line-height:1.45}
@@ -236,15 +250,15 @@ details.its{margin:6px 0}details.its summary{cursor:pointer;font-size:14px;font-
 
 <section class="scr" id="fb">
   <div class="row" style="justify-content:space-between"><div><h1>실연 피드백</h1><p class="sub">스터디원의 실연을 골라 피드백을 남기고, 내가 받은 피드백을 모아 봅니다.</p></div>
-  <div class="row"><button class="chip" id="fAll" aria-pressed="true">전체</button><button class="chip" id="fMine">내 실연</button><button class="ghost" id="reload">새로고침</button></div></div>
+  <div class="row"><button class="pri" id="quickBtn">+ 피드백만 하기</button><button class="chip" id="fAll" aria-pressed="true">전체</button><button class="chip" id="fMine">내 실연</button><button class="ghost" id="reload">새로고침</button></div></div>
   <div class="list" id="list"></div>
 </section>
 
 <section class="scr" id="fbd">
   <button class="ghost" id="backBtn">← 목록</button>
   <div class="meta"><h1 id="dTitle"></h1><p class="sub" id="dStd"></p><p class="note" id="dInfo"></p></div>
-  <div class="two fbl">
-    <div>
+  <div class="two fbl" id="dTwo">
+    <div id="dLeft">
       <div class="card"><h2>지도안 사진</h2><div class="photos" id="dPhotos"></div><p class="note" id="dPhotoNote"></p></div>
       <div class="tools"><h2>문제지 · 예상 답안</h2><div class="dtab"><button class="chip" id="dProbBtn">문제지</button><button class="chip" id="dAnsBtn">예상 답안</button></div><button class="ghost" data-zoom="dPages">크게 보기</button></div>
       <div class="pages" id="dPages"></div>
@@ -254,13 +268,10 @@ details.its{margin:6px 0}details.its summary{cursor:pointer;font-size:14px;font-
         <h2 class="sheetT">2차 수업실연 체크리스트</h2>
         <p class="selfNote" id="selfNote" hidden>내 실연이에요. 셀프 체크로 저장되고, 평균 점수에서는 빠져요.</p>
         <table class="hd"><tr><th>날짜</th><td id="fDate"></td><th>채점자</th><td id="fWho"></td></tr></table>
-        <p class="note" style="margin:10px 0 0">항목마다 ○(2점) △(1점) ×(0점)을 고르고, 필요한 항목에는 피드백을 적어 주세요. 같은 것을 다시 누르면 취소돼요.</p>
+        <p class="note" style="margin:10px 0 0">영역마다 지킨 기준을 체크하면 단계가 정해져요(4개 매우 우수 · 3개 우수 · 2개 보통 · 1개 미흡 · 0개 매우 미흡). 영역마다 잘한 점과 개선할 점을 적을 수 있어요.</p>
         <div id="ck"></div>
-        <div class="tot"><div class="big"><span id="tScore">-</span><small> / 45점</small></div><div class="note" id="tInfo">아직 체크한 항목이 없어요.</div></div>
-        <h3 class="sumT">총평</h3>
-        <label class="note" for="good">잘한 점</label><textarea id="good"></textarea>
-        <label class="note" for="imp" style="display:block;margin-top:10px">보완할 점</label><textarea id="imp"></textarea>
-        <button class="pri" id="sendFb" style="margin-top:12px;width:100%">피드백 저장</button>
+        <div class="tot"><div class="big"><span id="tScore">-</span><small> / 45점</small></div><div class="note" id="tInfo"></div></div>
+        <button class="pri" id="sendFb" style="margin-top:14px;width:100%">피드백 저장</button>
         <p class="note" style="text-align:center;margin:8px 0 0">쓰던 내용은 이 기기에 임시 저장돼요.</p>
       </div>
       <div class="card" style="margin-top:18px"><h2 id="fbHead">받은 피드백</h2><div id="fbList"></div></div>
@@ -290,6 +301,14 @@ details.its{margin:6px 0}details.its summary{cursor:pointer;font-size:14px;font-
   <p class="note" id="upNote"></p>
   <div class="row"><button class="pri" id="upBtn">올리고 계속</button><button class="ghost" id="upSkip">나중에</button></div>
 </div></div>
+<div class="ov" id="qOv"><div class="modal">
+  <h2>피드백만 하기</h2>
+  <p class="note">문제를 뽑지 않은 실연이나 연습도 바로 피드백할 수 있어요. 만들면 목록에 올라가서 다른 스터디원도 같이 피드백할 수 있어요.</p>
+  <label class="note" for="qWho">실연자</label><input id="qWho" list="qNames" placeholder="이름" maxlength="20" autocomplete="off"><datalist id="qNames"></datalist>
+  <label class="note" for="qTitle">제목 (선택)</label><input id="qTitle" placeholder="예: 자유 실연, 도입 5분 연습" maxlength="60">
+  <p class="err" id="qErr"></p>
+  <div class="row"><button class="pri" id="qGo">피드백 시작</button><button class="ghost" id="qX">닫기</button></div>
+</div></div>
 <div class="ov" id="lb"><button class="x" id="lbX">닫기</button><img id="lbImg" alt=""></div>
 <div class="toast" id="toast"></div>
 
@@ -299,18 +318,16 @@ const IMG={"s01a0": "UklGRiz7AABXRUJQVlA4ICD7AABw+wOdASqnA0gFPtFiqlEoJTGjpJMqijA
 {
 /* ===== 스터디장이 바꿀 곳 ===== */
 const SCRIPT_URL = '';   // 앱스 스크립트 웹 앱 주소(…/exec)를 따옴표 안에 붙여 넣으면 스터디원은 주소 입력 없이 바로 입장합니다.
-/* 2차 수업실연 체크리스트(채점틀-니케) — ○2 △1 ×0, 45점 환산 */
-const DEV = v => ['학습 활동 내용이 본시 학습 목표와 밀접한 관련성이 있는가?','학습 활동에 대한 구체적인 안내를 제시하였는가?','중요 수업 내용의 강조, 요점을 제시하였는가?','교사가 활동에 대한 예시나 시범을 보이는가?','영역별 활동의 통합이 이뤄지는가?','학습 활동이 학생 중심으로 전개되었는가?', v,'구조화된 판서를 제시하였는가?','창의적 사고력을 자극하는 확산적 발문을 했는가?','발문 후 응답의 시간을 주고 있는가?','교사와 학생의 상호작용이나 피드백이 이루어지는가?','전개에 대한 조건을 확실히 구현하였는가?','다양한 수업 자료를 활용하고 있는가?','전개 부분의 시간은 적절하였는가?'];
+/* 2차 수업실연 평가 — 영역마다 4개 기준 중 지킨 개수로 단계 결정 (4 매우 우수 ~ 0 매우 미흡) */
 const FORM = [
-  ['도입', ['흥미 있는 발문 활용이나 학습 분위기 조성으로 동기 유발을 하였는가?','학습 목표와 앞으로 전개될 학습 내용을 명확하게 언급하였는가?','선수학습과 연관된 내용의 흐름을 학습자에게 제시했는가?','도입에 대한 조건을 확실하게 구현하였는가?','도입 부분의 시간은 적절하였는가?']],
-  ['전개 1', DEV('내용과 활동을 고려하여 학습집단을 적절하게 활용하고 있는가? (개별/소집단/전체학습)')],
-  ['전개 2', DEV('내용과 활동을 고려하여 학습집단을 적절하게 조직·활용하고 있는가? (개별/소집단/전체학습)')],
-  ['정리', ['학습 내용을 정리하였는가?','학습 목표 도달 여부를 확인하였는가?','학습 과제 및 다음 차시에 대한 안내를 하였는가?','정리에 대한 조건을 확실하게 구현하였는가?','정리 부분의 시간은 적절하였는가?']],
-  ['의사소통', ['학생 수준에 적합한 용어를 사용하였는가? 배우지 않은 용어나 개념을 사용하진 않았는가?','말의 빠르기, 성량, 발음, 어조는 적절한가?','시선, 동작, 몸짓은 적절한가?','수업자의 동선은 적절하였는가?','학생을 골고루 지명하였는가?']],
-  ['수업', ['수업의 흐름은 자연스러웠는가?','활동 사이의 연결이 매끄러웠는가?','창의 인성 교육, 다문화 가정 등을 고려하였는가?','부진학생, 영재, 통합학급 등을 고려하였는가?']],
-  ['태도', ['자신감 있는 수업을 보여주었는가?','수업에 대한 열의가 보이는가?']]
+  ['수업 운영', ['동기유발', '개념학습', '활동 실행', '활동 정리(발표 및 활동 내용에 대한 적절한 피드백)']],
+  ['교수학습 자료', ['자료1', '자료2', '자료3', '자료4']],
+  ['수업태도', ['자신감', '성실함', '학생의 존중과 배려', '수업에서 소외되는 학생들을 위해 노력']],
+  ['의사소통', ['학생의 공감을 이끌어낼 수 있는 적절한 표현', '준언어적 표현(발음, 성량, 어조)', '비언어적 표현(표정, 몸짓, 시선)', '교수학습의 참여를 촉진하는 발문']],
+  ['판서능력', ['수업 내용에 대한 체계적·구조적 판서', '시야를 고려하는 자세로 판서', '적절한 크기나 글씨체 등의 가독성', '판서의 분량 및 속도']]
 ];
-const EXTRA_FROM = 4; // '※ 추가적으로 살펴볼 것' 시작 영역
+const LV = ['매우 미흡', '미흡', '보통', '우수', '매우 우수'];
+const NSUB = FORM.reduce((n, [, subs]) => n + subs.length, 0);
 
 /* ============================ */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -320,8 +337,6 @@ const SETS = META.map(m => ({...m, area: m.n <= 15 ? '화법' : '문학', lv: m.
 const byN = n => SETS.find(s => s.n === n);
 const src = k => 'data:image/webp;base64,' + IMG[k];
 const S = {url: SCRIPT_URL || ls.get('url', ''), name: '', pw: '', off: false, done: new Set(), f: ls.get('filter', {area: ['화법','문학'], lv: ['9국','10공국'], fresh: true}), t: ls.get('times', {write: 60, plan: 20, teach: 20}), picked: null, items: [], showMine: false, cur: null};
-const ITEMS = FORM.flatMap(([sec, qs], si) => qs.map(q => ({si, sec, q})));
-const MK = ['×', '△', '○'];
 const PH = [['write','지도안 작성'],['plan','구상'],['end','구상 완료']], LAST = 2;
 let R = null, tick = null, actx = null;
 
@@ -336,10 +351,12 @@ function localApi(a, r){
   if (a === 'login') { if (!(n in db.m)) return {ok: false, code: 'NEW'}; if (db.m[n] !== h(n, r.pw)) throw new Error('비밀번호가 맞지 않습니다.'); return {ok: true, done: db.s.filter(x => x.name === n && x.status !== '중단').map(x => x.set)}; }
   if (a === 'register') { if (String(r.pw).length < 4) throw new Error('비밀번호는 4자 이상으로 정해 주세요.'); db.m[n] = h(n, r.pw); put(); return {ok: true, done: []}; }
   if (db.m[n] !== h(n, r.pw)) throw new Error('로그인 정보가 맞지 않습니다. 다시 로그인해 주세요.');
-  if (a === 'start') { const id = 'R' + Date.now(); db.s.push({id, name: n, set: r.set, start: now(), status: '진행 중', photos: [], times: ['', '', ''], end: ''}); put(); return {ok: true, id}; }
+  if (a === 'start') { const id = 'R' + Date.now(); db.s.push({id, name: n, set: r.set, std: r.std, start: now(), status: '진행 중', photos: [], times: ['', '', ''], end: ''}); put(); return {ok: true, id}; }
   if (a === 'upload') { const k = 'P' + Date.now() + Math.random().toString(36).slice(2, 6); db.p[k] = r.data; ses.photos.push(k); put(); return {ok: true, photos: ses.photos}; }
   if (a === 'finish') { const t = r.times, m = v => v ? Math.round(v / 6) / 10 : ''; ses.status = '완료'; ses.times = [m(t.write), m(t.plan), m(t.teach)]; ses.end = now(); put(); return {ok: true}; }
   if (a === 'cancel') { ses.status = '중단'; put(); return {ok: true}; }
+  if (a === 'quick') { const id = 'R' + Date.now(); db.s.push({id, name: String(r.who).slice(0, 20), set: 0, std: String(r.title || '').slice(0, 60), start: now(), status: '피드백 전용', photos: [], times: ['', '', ''], end: ''}); put(); return {ok: true, id}; }
+  if (a === 'members') return {ok: true, names: Object.keys(db.m)};
   if (a === 'list') return {ok: true, items: db.s.filter(x => x.status !== '중단').map(x => { const fs = db.f.filter(f => f.id === x.id && f.score != null && f.by !== x.name); return {...x, fb: db.f.filter(f => f.id === x.id).length, avg: fs.length ? fs.reduce((a, f) => a + f.score, 0) / fs.length : null}; }).reverse()};
   if (a === 'photo') return {ok: true, mime: 'image/jpeg', data: db.p[r.fileId]};
   if (a === 'feedback') { db.f.push({id: r.id, by: n, at: now(), score: r.score, checks: r.checks, memos: r.memos, good: r.good, improve: r.improve}); put(); return {ok: true}; }
@@ -497,62 +514,68 @@ async function loadList(){
 function renderList(){
   $('#fAll').setAttribute('aria-pressed', !S.showMine); $('#fMine').setAttribute('aria-pressed', S.showMine);
   const it = S.items.filter(x => !S.showMine || x.name === S.name);
-  $('#list').innerHTML = it.length ? it.map(x => { const s = byN(x.set) || {code: '', std: ''}; return `<button class="item" data-id="${esc(x.id)}"><div><b>${esc(x.name)} · 제${esc(x.set)}회</b> <span class="code">[${esc(s.code)}]</span><div class="st">${esc(s.std)}</div></div><div style="text-align:right"><span class="badge${x.status === '완료' ? ' mi' : ''}">${x.status === '완료' ? '구상 완료' : esc(x.status)}</span><div class="st">${esc(x.start)}</div><div class="st">사진 ${x.photos.length} · 피드백 ${esc(x.fb)}${x.avg != null && x.avg !== '' ? ` · 평균 ${Number(x.avg).toFixed(1)}점` : ''}</div></div></button>`; }).join('') : '<p class="note">아직 실연 기록이 없어요. 뽑기 탭에서 첫 실연을 시작해 보세요.</p>';
+  $('#list').innerHTML = it.length ? it.map(x => { const q = !x.set, s = byN(x.set) || {code: '', std: ''}; return `<button class="item" data-id="${esc(x.id)}"><div>${q ? `<b>${esc(x.name)} · ${esc(x.std || '문제 없이 피드백')}</b><div class="st">문제 없이 피드백</div>` : `<b>${esc(x.name)} · 제${esc(x.set)}회</b> <span class="code">[${esc(s.code)}]</span><div class="st">${esc(s.std)}</div>`}</div><div style="text-align:right"><span class="badge${x.status === '완료' || q ? ' mi' : ''}">${x.status === '완료' ? '구상 완료' : esc(x.status)}</span><div class="st">${esc(x.start)}</div><div class="st">사진 ${x.photos.length} · 피드백 ${esc(x.fb)}${x.avg != null && x.avg !== '' ? ` · 평균 ${Number(x.avg).toFixed(1)}점` : ''}</div></div></button>`; }).join('') : '<p class="note">아직 실연 기록이 없어요. 뽑기 탭에서 첫 실연을 시작해 보세요.</p>';
 }
 async function openDetail(id){
-  const x = S.items.find(i => i.id === id); if (!x) return; S.cur = x; const s = byN(x.set);
-  $('#dTitle').textContent = `${x.name} · 제${x.set}회 [${s.code}]`; $('#dStd').textContent = s.std;
+  const x = S.items.find(i => i.id === id); if (!x) return; S.cur = x; const q = !x.set, s = byN(x.set) || {code: '', std: ''};
+  $('#dTitle').textContent = q ? `${x.name} · ${x.std || '문제 없이 피드백'}` : `${x.name} · 제${x.set}회 [${s.code}]`; $('#dStd').textContent = q ? '문제 없이 하는 피드백이에요.' : s.std;
+  $('#dLeft').hidden = q; $('#dTwo').classList.toggle('solo', q);
   const tm = x.times.some(Boolean) ? ` · 지도안 ${x.times[0] || '-'}분 / 구상 ${x.times[1] || '-'}분` : '';
   $('#dInfo').textContent = `${x.start} · ${x.status === '완료' ? '구상 완료' : x.status}${tm}`;
-  $('#dPages').innerHTML = ''; $('#good').value = ''; $('#imp').value = ''; delete $('#sendFb').dataset.sure;
+  $('#dPages').innerHTML = ''; delete $('#sendFb').dataset.sure;
   const mine = x.name === S.name; $('#fbForm').hidden = false; $('#fbHead').textContent = mine ? '내가 받은 피드백' : '스터디원 피드백'; $('#selfNote').hidden = !mine; $('#sendFb').dataset.label = mine ? '셀프 피드백 저장' : '피드백 저장';
-  let gi = 0;
-  $('#ck').innerHTML = FORM.map(([sec, qs], si) => (si === EXTRA_FROM ? '<p class="extra">※ 추가적으로 살펴볼 것</p>' : '') + `<div class="fs"><div class="fsh"><b>${sec}</b><span id="ss${si}"></span></div>${qs.map(q => { const i = gi++; return `<div class="it"><p class="q">${esc(q)}</p><div class="seg" data-i="${i}"><button data-v="2" aria-pressed="false" aria-label="○ 2점">○</button><button data-v="1" aria-pressed="false" aria-label="△ 1점">△</button><button data-v="0" aria-pressed="false" aria-label="× 0점">×</button></div><textarea class="memo" data-i="${i}" rows="1" placeholder="피드백"></textarea></div>`; }).join('')}</div>`).join('');
+  $('#ck').innerHTML = FORM.map(([sec, subs], a) => `<div class="fs"><div class="fsh"><b>${a + 1}. ${sec}</b><span class="lv" id="lv${a}"></span><span id="ss${a}"></span></div><div class="subs">${subs.map((t, k) => `<button class="crit" data-a="${a}" data-k="${k}" aria-pressed="false"><span class="bx"></span><span>${esc(t)}</span></button>`).join('')}</div><div class="gi"><label><span class="gl g">잘한 점</span><textarea class="memo" data-i="${a}" data-t="g" rows="1"></textarea></label><label><span class="gl i">개선할 점</span><textarea class="memo" data-i="${a}" data-t="i" rows="1"></textarea></label></div></div>`).join('');
   $('#sendFb').textContent = $('#sendFb').dataset.label; const d = new Date(); $('#fDate').textContent = `${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}.`; $('#fWho').textContent = S.name;
   const dr = ls.get('draft_' + x.id, null);
-  if (dr) { for (const k in dr.checks) $(`#ck .seg[data-i="${k}"] [data-v="${dr.checks[k]}"]`)?.setAttribute('aria-pressed', 'true'); for (const k in dr.memos) { const t = $(`#ck .memo[data-i="${k}"]`); if (t) t.value = dr.memos[k]; } $('#good').value = dr.good || ''; $('#imp').value = dr.improve || ''; }
+  if (dr) { for (const a in dr.checks) if (Array.isArray(dr.checks[a])) dr.checks[a].forEach((v, k) => { if (v) $(`#ck .crit[data-a="${a}"][data-k="${k}"]`)?.setAttribute('aria-pressed', 'true'); }); for (const k in dr.memos) { const m = dr.memos[k], g = $(`#ck .memo[data-i="${k}"][data-t="g"]`), i = $(`#ck .memo[data-i="${k}"][data-t="i"]`); if (typeof m === 'string') { if (i) i.value = m; } else { if (g) g.value = m.g || ''; if (i) i.value = m.i || ''; } } }
   show('fbd');
-  dTab('q');
+  if (!q) dTab('q');
   recalc(false);
   $('#dPhotos').innerHTML = ''; $('#dPhotoNote').textContent = x.photos.length ? '사진 불러오는 중…' : '올린 사진이 없어요.';
   loadFb(x.id);
   for (const fid of x.photos) { try { const j = await api('photo', {fileId: fid}); if (S.cur !== x) return; const im = document.createElement('img'); im.src = `data:${j.mime};base64,${j.data}`; im.alt = '지도안 사진'; $('#dPhotos').append(im); } catch (e) { $('#dPhotoNote').textContent = '사진 오류: ' + e.message; } }
   if (x.photos.length && S.cur === x) $('#dPhotoNote').textContent = '사진을 누르면 크게 볼 수 있어요.';
 }
-function score(checks){ let sum = 0, c = 0; for (const k in checks) { sum += +checks[k]; c++; } return {sum, c, v: c ? Math.round(sum / (2 * c) * 450) / 10 : null}; }
-function secStat(checks, si){ const n = [0, 0, 0]; let tot = 0; ITEMS.forEach((it, i) => { if (it.si === si) { tot++; if (checks[i] != null) n[checks[i]]++; } }); return {n, tot, pts: n[2] * 2 + n[1], max: tot * 2}; }
+const metOf = (ck, a) => Array.isArray(ck[a]) ? ck[a].filter(Boolean).length : null;
+function score(ck){ let met = 0, any = false; FORM.forEach((_, a) => { const n = metOf(ck, a); if (n != null) { met += n; any = true; } }); return {met, any, v: any ? Math.round(met / NSUB * 450) / 10 : null}; }
 function collect(){
   const checks = {}, memos = {};
-  $$('#ck .seg').forEach(g => { const b = g.querySelector('[aria-pressed=true]'); if (b) checks[g.dataset.i] = +b.dataset.v; });
-  $$('#ck .memo').forEach(t => { const v = t.value.trim(); if (v) memos[t.dataset.i] = v; });
-  return {checks, memos, good: $('#good').value.trim(), improve: $('#imp').value.trim()};
+  FORM.forEach((_, a) => {
+    checks[a] = $$(`#ck .crit[data-a="${a}"]`).map(b => b.getAttribute('aria-pressed') === 'true' ? 1 : 0);
+    const g = ($(`#ck .memo[data-i="${a}"][data-t="g"]`)?.value || '').trim(), i = ($(`#ck .memo[data-i="${a}"][data-t="i"]`)?.value || '').trim();
+    if (g || i) memos[a] = {g, i};
+  });
+  return {checks, memos};
 }
+const summaryOf = ck => FORM.map(([sec, subs], a) => { const n = metOf(ck, a) ?? 0; return `${sec} ${LV[n]}(${n}/${subs.length})`; }).join(' · ');
 function grow(t){ t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; t.classList.toggle('has', !!t.value.trim()); }
 function recalc(keep = true){
   const f = collect(), sc = score(f.checks);
-  FORM.forEach((_, si) => { const st = secStat(f.checks, si), el = $('#ss' + si); if (el) el.textContent = `○${st.n[2]} △${st.n[1]} ×${st.n[0]} · ${st.pts}/${st.max}점`; });
-  $('#tScore').textContent = sc.v == null ? '-' : sc.v.toFixed(1);
-  $('#tInfo').textContent = sc.c ? `${ITEMS.length}개 중 ${sc.c}개 체크 · 원점수 ${sc.sum}/${sc.c * 2}` + (sc.c < ITEMS.length ? ` · ${ITEMS.length - sc.c}개 남음` : ' · 모두 체크') : '아직 체크한 항목이 없어요.';
+  FORM.forEach(([, subs], a) => { const n = metOf(f.checks, a), el = $('#lv' + a); if (el) { el.textContent = LV[n]; el.className = 'lv l' + n; } const ss = $('#ss' + a); if (ss) ss.textContent = `${n}/${subs.length}`; });
+  $('#tScore').textContent = sc.v.toFixed(1);
+  $('#tInfo').textContent = `${NSUB}개 기준 중 ${sc.met}개 지킴`;
   $$('#ck .memo').forEach(grow);
   if (keep && S.cur) ls.set('draft_' + S.cur.id, f);
 }
+const br = t => esc(t).replace(/\n/g, '<br>');
 function fbHTML(f){
   const self = S.cur && f.by === S.cur.name;
-  const ck = f.checks || {}, mm = f.memos || {}, sc = f.score != null && f.score !== '' ? Number(f.score) : score(ck).v;
-  const rows = ITEMS.map((it, i) => ({...it, i, v: ck[i], m: mm[i]})).filter(r => (r.v != null && r.v < 2) || r.m);
-  const nBad = rows.filter(r => r.v != null && r.v < 2).length, nMemo = Object.keys(mm).length;
+  const ck = f.checks || {}, mm = f.memos || {}, sc = f.score != null && f.score !== '' ? Number(f.score) : score(ck).v, isNew = score(ck).any;
+  const mo = a => { const m = mm[a]; return !m ? {} : typeof m === 'string' ? {i: m} : m; }, perArea = Object.values(mm).some(m => m && typeof m === 'object');
+  const rows = isNew ? FORM.map(([sec, subs], a) => ({sec, miss: subs.filter((_, k) => !(ck[a] || [])[k]), g: mo(a).g, im: mo(a).i})).filter(r => r.miss.length || r.g || r.im) : [];
+  const nMiss = rows.reduce((n, r) => n + r.miss.length, 0), nMemo = rows.filter(r => r.g || r.im).length;
   return `<div class="fbk${self ? ' self' : ''}"><div class="fbtop"><b>${esc(f.by)}</b>${self ? '<span class="badge mi">셀프 체크</span>' : ''}<span class="note">${esc(f.at)}</span>${sc != null ? `<span class="sc">${sc.toFixed(1)}<small> / 45점</small></span>` : ''}</div>
-  <div class="secs">${FORM.map(([sec], si) => { const st = secStat(ck, si); return st.n.some(Boolean) ? `<span>${sec} ${st.pts}/${st.max}</span>` : ''; }).join('')}</div>
-  ${rows.length ? `<details class="its"${rows.length <= 4 ? ' open' : ''}><summary>항목별 피드백 보기 (△·× ${nBad}개, 메모 ${nMemo}개)</summary>${rows.map(r => `<div class="ir"><span class="mk v${r.v ?? ''}">${r.v != null ? MK[r.v] : '·'}</span><span><span class="sq">[${r.sec}]</span> ${esc(r.q)}</span>${r.m ? `<span class="mm">${esc(r.m).replace(/\n/g, '<br>')}</span>` : ''}</div>`).join('')}</details>` : ''}
-  ${f.good ? `<p style="margin:8px 0 4px"><b class="code">잘한 점</b><br>${esc(f.good).replace(/\n/g, '<br>')}</p>` : ''}${f.improve ? `<p style="margin:4px 0"><b class="code">보완할 점</b><br>${esc(f.improve).replace(/\n/g, '<br>')}</p>` : ''}</div>`;
+  ${isNew ? `<div class="secs">${FORM.map(([sec], a) => { const n = metOf(ck, a) ?? 0; return `<span class="lv l${n}">${sec} · ${LV[n]}</span>`; }).join('')}</div>` : ''}
+  ${rows.length ? `<details class="its" open><summary>영역별 피드백 (못 지킨 기준 ${nMiss}개, 의견 ${nMemo}개 영역)</summary>${rows.map(r => `<div class="ir2"><b>${r.sec}</b>${r.miss.length ? `<div class="miss">${r.miss.map(t => `<span>✗ ${esc(t)}</span>`).join('')}</div>` : ''}${r.g ? `<p class="mm"><span class="gl g">잘한 점</span>${br(r.g)}</p>` : ''}${r.im ? `<p class="mm"><span class="gl i">개선할 점</span>${br(r.im)}</p>` : ''}</div>`).join('')}</details>` : ''}
+  ${!perArea && f.good ? `<p style="margin:8px 0 4px"><b class="code">잘한 점</b><br>${br(f.good)}</p>` : ''}${!perArea && f.improve ? `<p style="margin:4px 0"><b class="code">개선할 점</b><br>${br(f.improve)}</p>` : ''}</div>`;
 }
 function aggHTML(all){
   const items = all.filter(f => !(S.cur && f.by === S.cur.name));
   const scs = items.map(f => f.score != null && f.score !== '' ? Number(f.score) : score(f.checks || {}).v).filter(v => v != null);
   if (!scs.length) return '';
-  const w = ITEMS.map(() => 0); items.forEach(f => { for (const k in (f.checks || {})) w[k] += 2 - f.checks[k]; });
-  const top = w.map((v, i) => ({v, i})).filter(x => x.v > 0).sort((a, b) => b.v - a.v).slice(0, 3);
-  return `<div class="agg">평균 <b class="sc">${(scs.reduce((a, b) => a + b, 0) / scs.length).toFixed(1)}</b> / 45점 <span class="note">(${scs.length}명 채점)</span>${top.length ? `<div class="note" style="margin-top:6px">많이 지적된 항목</div><ol>${top.map(x => `<li>[${ITEMS[x.i].sec}] ${esc(ITEMS[x.i].q)}</li>`).join('')}</ol>` : ''}</div>`;
+  const miss = {}; items.forEach(f => { const ck = f.checks || {}; FORM.forEach(([sec, subs], a) => { if (Array.isArray(ck[a])) subs.forEach((t, k) => { if (!ck[a][k]) { const key = `[${sec}] ${t}`; miss[key] = (miss[key] || 0) + 1; } }); }); });
+  const top = Object.entries(miss).sort((x, y) => y[1] - x[1]).slice(0, 3);
+  return `<div class="agg">평균 <b class="sc">${(scs.reduce((x, y) => x + y, 0) / scs.length).toFixed(1)}</b> / 45점 <span class="note">(${scs.length}명 채점)</span>${top.length ? `<div class="note" style="margin-top:6px">많이 못 지킨 기준</div><ol>${top.map(([k, n]) => `<li>${esc(k)} <span class="note">(${n}명)</span></li>`).join('')}</ol>` : ''}</div>`;
 }
 async function loadFb(id){
   $('#fbList').innerHTML = '<p class="note">불러오는 중…</p>';
@@ -564,13 +587,13 @@ async function loadFb(id){
 }
 async function sendFb(){
   const f = collect(), sc = score(f.checks), b = $('#sendFb');
-  if (!sc.c && !f.good && !f.improve && !Object.keys(f.memos).length) { toast('체크하거나 한 줄이라도 적어 주세요.'); return; }
-  if (sc.c < ITEMS.length && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = `체크 안 한 ${ITEMS.length - sc.c}개는 빼고 저장할까요? 한 번 더 누르면 저장`; return; }
+  if (!sc.met && !Object.keys(f.memos).length) { toast('체크하거나 한 줄이라도 적어 주세요.'); return; }
+  const join = t => FORM.map(([sec], a) => f.memos[a] && f.memos[a][t] ? `[${sec}] ${f.memos[a][t]}` : '').filter(Boolean).join('\n');
   b.disabled = true;
   try {
-    await api('feedback', {id: S.cur.id, ...f, score: sc.v});
+    await api('feedback', {id: S.cur.id, ...f, good: join('g'), improve: join('i'), score: sc.v, summary: summaryOf(f.checks)});
     ls.del('draft_' + S.cur.id); toast('피드백을 저장했어요.');
-    $$('#ck [aria-pressed=true]').forEach(x => x.setAttribute('aria-pressed', 'false')); $$('#ck .memo').forEach(t => t.value = ''); $('#good').value = ''; $('#imp').value = '';
+    $$('#ck [aria-pressed=true]').forEach(x => x.setAttribute('aria-pressed', 'false')); $$('#ck .memo').forEach(t => t.value = '');
     recalc(false); S.cur.fb++; loadFb(S.cur.id);
   } catch (e) { toast('저장 실패: ' + e.message); }
   finally { b.disabled = false; delete b.dataset.sure; b.textContent = b.dataset.label || '피드백 저장'; }
@@ -603,6 +626,7 @@ document.addEventListener('click', e => {
   if (f) { const k = f.dataset.f; if (k === 'fresh') S.f.fresh = !S.f.fresh; else { const a = S.f[k], v = f.dataset.v; S.f[k] = a.includes(v) ? a.filter(x => x !== v) : [...a, v]; } ls.set('filter', S.f); renderHome(); }
   const c = e.target.closest('.cell'); if (c) pickSet(+c.dataset.n);
   const it = e.target.closest('.item'); if (it) openDetail(it.dataset.id);
+  const sb = e.target.closest('#ck .crit'); if (sb) { sb.setAttribute('aria-pressed', sb.getAttribute('aria-pressed') !== 'true'); recalc(); }
   const sg = e.target.closest('.seg button'); if (sg) { const on = sg.getAttribute('aria-pressed') === 'true'; sg.parentNode.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', 'false')); sg.setAttribute('aria-pressed', !on); if (sg.closest('#ck')) recalc(); }
   const z = e.target.closest('[data-zoom]'); if (z) { const p = $('#' + z.dataset.zoom); p.classList.toggle('big'); z.textContent = p.classList.contains('big') ? '나란히 보기' : '크게 보기'; }
   const im = e.target.closest('.pages img, .photos img'); if (im && !e.target.closest('#upPrev')) { $('#lbImg').src = im.src; $('#lb').classList.add('on'); $('#lb').scrollTo(0, 0); }
@@ -634,6 +658,18 @@ function dTab(k){ $('#dPages').innerHTML = pagesHTML(S.cur.set, k); $('#dProbBtn
 $('#dProbBtn').onclick = () => dTab('q');
 $('#dAnsBtn').onclick = () => dTab('a');
 $('#sendFb').onclick = sendFb;
+$('#quickBtn').onclick = async () => {
+  $('#qWho').value = ''; $('#qTitle').value = ''; $('#qErr').textContent = ''; $('#qOv').classList.add('on'); $('#qWho').focus();
+  try { const names = [...new Set([...((await api('members')).names || []), ...S.items.map(x => x.name)])]; $('#qNames').innerHTML = names.map(n => `<option value="${esc(n)}">`).join(''); } catch (e) {}
+};
+$('#qX').onclick = () => $('#qOv').classList.remove('on');
+$('#qGo').onclick = async () => {
+  const who = $('#qWho').value.trim(), title = $('#qTitle').value.trim();
+  if (!who) { $('#qErr').textContent = '실연자 이름을 넣어 주세요.'; return; }
+  $('#qGo').disabled = true;
+  try { const j = await api('quick', {who, title}); $('#qOv').classList.remove('on'); S.items = (await api('list')).items; renderList(); openDetail(j.id); }
+  catch (e) { $('#qErr').textContent = e.message; } finally { $('#qGo').disabled = false; }
+};
 $('#fbForm').addEventListener('input', e => { if (e.target.matches('.memo, #good, #imp')) { if (e.target.matches('.memo')) grow(e.target); clearTimeout(recalc.h); recalc.h = setTimeout(() => recalc(), 300); } });
 $('#saveSet').onclick = () => { const n = v => Math.max(1, Math.min(180, +v || 1)); S.t = {...S.t, write: n($('#tW').value), plan: n($('#tP').value)}; ls.set('times', S.t); if (!SCRIPT_URL) { S.url = $('#url2').value.trim(); ls.set('url', S.url); } $('#setNote').textContent = '저장했어요. 다음 실연부터 적용됩니다.'; };
 $('#ping').onclick = async () => { const u = S.url; S.url = $('#url2').value.trim() || u; try { await api('ping'); $('#setNote').textContent = '서버와 연결되었습니다.'; } catch (e) { $('#setNote').textContent = '연결 실패: ' + e.message; } S.url = u; };
